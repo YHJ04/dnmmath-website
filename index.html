@@ -516,7 +516,7 @@
       .gnb { padding: 0 20px; }
       .gnb-nav, .slide-dots, .hero-scroll-cue { display: none; }
       .hero-left-d { width: 85vw; left: -60px; opacity: 0.7; }
-      .hero-dnm-graph { width: 92vw; opacity: 0.35; right: -8%; bottom: 0; }
+      .hero-dnm-graph { width: 92vw; opacity: 0.7; right: -8%; bottom: 0; }
       .focus-grid, .system-grid, .contact-grid { grid-template-columns: 1fr; }
       .focus-intro { grid-column: span 1; padding: 32px 24px; min-height: auto; }
       .focus-card { min-height: auto; }
@@ -580,43 +580,53 @@
       <text x="488" y="548" fill="#B7C72E" fill-opacity="0.07" font-family="Noto Sans KR, sans-serif" font-size="220" font-weight="900">&amp;</text>
     </svg>
 
-    <!-- Faithful D&M Logo Graph (exact measured proportions, spacing, and uniform translucent glass) -->
+    <!-- Faithful D&M Logo Graph (exact measured proportions, spacing, and opacity matched to left D) -->
     <svg class="hero-dnm-graph" viewBox="0 0 560 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <radialGradient id="ambientBlue" cx="62%" cy="48%" r="48%">
-          <stop offset="0%" stop-color="#1996D2" stop-opacity="0.14"/>
-          <stop offset="60%" stop-color="#0D6EA6" stop-opacity="0.05"/>
+          <stop offset="0%" stop-color="#1996D2" stop-opacity="0.05"/>
+          <stop offset="60%" stop-color="#0D6EA6" stop-opacity="0.02"/>
           <stop offset="100%" stop-color="#051730" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="ambientGreen" cx="48%" cy="78%" r="36%">
-          <stop offset="0%" stop-color="#BEBD31" stop-opacity="0.14"/>
+          <stop offset="0%" stop-color="#BEBD31" stop-opacity="0.04"/>
           <stop offset="100%" stop-color="#051730" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="bStemExact" x1="280" y1="8" x2="280" y2="606" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1996D2" stop-opacity="0.48"/>
-          <stop offset="65%" stop-color="#0D6EA6" stop-opacity="0.26"/>
-          <stop offset="100%" stop-color="#0B4F7A" stop-opacity="0.08"/>
+          <stop offset="0%" stop-color="#34B6F2" stop-opacity="0.09"/>
+          <stop offset="55%" stop-color="#1996D2" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="#051730" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="gBarSoft" x1="280" y1="320" x2="280" y2="606" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#BEBD31" stop-opacity="0.42"/>
-          <stop offset="65%" stop-color="#9BC42B" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#8AC926" stop-opacity="0.06"/>
+          <stop offset="0%" stop-color="#BEBD31" stop-opacity="0.09"/>
+          <stop offset="55%" stop-color="#9BC42B" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="#8AC926" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="bStrokeMatch" x1="280" y1="8" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34B6F2" stop-opacity="0.28"/>
+          <stop offset="65%" stop-color="#A8C8F0" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#34B6F2" stop-opacity="0.02"/>
+        </linearGradient>
+        <linearGradient id="gStrokeMatch" x1="280" y1="320" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#C6D632" stop-opacity="0.28"/>
+          <stop offset="65%" stop-color="#B7C72E" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#8AC926" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
       <ellipse cx="340" cy="300" rx="220" ry="260" fill="url(#ambientBlue)"/>
       <ellipse cx="290" cy="480" rx="180" ry="140" fill="url(#ambientGreen)"/>
-      <path d="M158 606 V525 L220 408 V606 Z" fill="url(#gBarSoft)" stroke="#C6D632" stroke-opacity="0.34" stroke-width="1.5"/>
-      <path d="M256 606 V377 L318 410 V606 Z" fill="url(#gBarSoft)" stroke="#C6D632" stroke-opacity="0.34" stroke-width="1.5"/>
-      <path d="M356 606 V410 L414 332 V606 Z" fill="url(#gBarSoft)" stroke="#C6D632" stroke-opacity="0.34" stroke-width="1.5"/>
-      <path d="M2 606 L206 222 L322 284 L478 72 L442 40 L546 8 L550 112 L514 96 L514 606 L452 606 L452 212 L340 364 L236 308 L78 606 Z" fill="url(#bStemExact)" stroke="#34B6F2" stroke-opacity="0.42" stroke-width="1.6" stroke-linejoin="miter"/>
-      <g stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="6" stroke-linecap="round">
+      <path d="M158 606 V525 L220 408 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+      <path d="M256 606 V377 L318 410 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+      <path d="M356 606 V410 L414 332 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+      <path d="M2 606 L206 222 L322 284 L478 72 L442 40 L546 8 L550 112 L514 96 L514 606 L452 606 L452 212 L340 364 L236 308 L78 606 Z" fill="url(#bStemExact)" stroke="url(#bStrokeMatch)" stroke-width="1.6" stroke-linejoin="miter"/>
+      <g stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="6" stroke-linecap="round">
         <line x1="189" y1="549" x2="189" y2="583"/><line x1="172" y1="566" x2="206" y2="566"/>
         <line x1="270" y1="566" x2="304" y2="566"/>
         <line x1="373" y1="554" x2="397" y2="578"/><line x1="397" y1="554" x2="373" y2="578"/>
         <line x1="466" y1="566" x2="500" y2="566"/>
       </g>
-      <circle cx="483" cy="549" r="4.5" fill="#FFFFFF" fill-opacity="0.72"/>
-      <circle cx="483" cy="583" r="4.5" fill="#FFFFFF" fill-opacity="0.72"/>
+      <circle cx="483" cy="549" r="4.5" fill="#FFFFFF" fill-opacity="0.20"/>
+      <circle cx="483" cy="583" r="4.5" fill="#FFFFFF" fill-opacity="0.20"/>
     </svg>
 
     <div class="slide-inner hero-content">
