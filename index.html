@@ -256,61 +256,9 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       min-height: calc(100dvh - 200px);
     }
-
-    /* Top-right MEXX corner-cut glass banner */
-    .hero-banner-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 12px;
-    }
-    .corner-banner {
-      position: relative;
-      width: min(100%, 620px);
-      padding: 26px 36px;
-      background: rgba(5, 23, 48, 0.42);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%);
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-    .corner-banner:hover {
-      background: rgba(25, 150, 210, 0.28);
-      border-color: var(--lime);
-    }
-    .corner-banner::after {
-      content: "↗";
-      position: absolute;
-      right: 9px;
-      bottom: 5px;
-      font-size: 16px;
-      color: var(--lime);
-      font-weight: 700;
-    }
-    .corner-banner .en-season {
-      font-size: 26px;
-      line-height: 1.15;
-      color: #FFFFFF;
-      white-space: nowrap;
-    }
-    .corner-banner .dash {
-      width: 24px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.55);
-      flex-shrink: 0;
-    }
-    .corner-banner .ko-season {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .corner-banner .ko-season strong { font-size: 20px; font-weight: 700; }
-    .corner-banner .ko-season span { font-size: 13px; color: #CBE0F5; font-weight: 300; }
 
     /* Bottom-left Monumental Headline */
     .hero-headline-block { max-width: 720px; }
@@ -572,8 +520,6 @@
       .focus-grid, .system-grid, .contact-grid { grid-template-columns: 1fr; }
       .focus-intro { grid-column: span 1; padding: 32px 24px; min-height: auto; }
       .focus-card { min-height: auto; }
-      .corner-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .corner-banner .dash { display: none; }
       .mexx-footer { margin: 40px -24px 0; padding: 32px 24px; }
     }
   </style>
@@ -674,17 +620,6 @@
     </svg>
 
     <div class="slide-inner hero-content">
-      <div class="hero-banner-wrap">
-        <a href="#slide-3" class="corner-banner" data-slide-target="2">
-          <div class="en-light en-season tabular">2027<br />WINTER</div>
-          <span class="dash" aria-hidden="true"></span>
-          <div class="ko-season">
-            <strong>겨울방학 집중 추가수업</strong>
-            <span class="tabular">중등 1.11~2.26 (주5회) · 고등 1.4~2.28 (주3+2회)</span>
-          </div>
-        </a>
-      </div>
-
       <div class="hero-headline-block">
         <p class="hero-eyebrow tabular">2006년 개원 · 광주 북구 양산동 제일새마을금고 3F · 교육청 신고 제3339호</p>
         <h1 class="hero-h1" translate="no">
