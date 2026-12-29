@@ -78,6 +78,7 @@
       border-bottom-color: var(--gray-border);
       backdrop-filter: blur(8px);
     }
+    .gnb.is-hidden { transform: translateY(-100%); }
     .gnb-brand {
       display: inline-flex;
       align-items: center;
@@ -714,6 +715,7 @@
       let isAnimating = false;
       let wheelAccum = 0;
       let wheelResetTimer = null;
+      let lastScrollY = window.scrollY;
 
       function updateActiveUI(index) {
         currentIndex = index;
@@ -732,11 +734,16 @@
       function glideToSlide(targetIdx) {
         const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
         if (isAnimating && clamped === currentIndex) return;
+        const prevIndex = currentIndex;
         const targetY = slides[clamped].offsetTop;
         updateActiveUI(clamped);
 
+        if (clamped > prevIndex) gnb.classList.add("is-hidden");
+        else if (clamped < prevIndex || clamped === 0) gnb.classList.remove("is-hidden");
+
         if (prefersReduced || window.innerWidth < 1024) {
           window.scrollTo({ top: targetY, behavior: prefersReduced ? "auto" : "smooth" });
+          lastScrollY = targetY;
           return;
         }
 
@@ -754,6 +761,7 @@
           if (progress < 1) requestAnimationFrame(step);
           else {
             window.scrollTo(0, targetY);
+            lastScrollY = targetY;
             setTimeout(() => { isAnimating = false; }, 120);
           }
         }
@@ -793,15 +801,27 @@
 
       window.addEventListener("scroll", () => {
         if (isAnimating) return;
-        const mid = window.scrollY + window.innerHeight * 0.4;
+        const y = window.scrollY;
+        if (y <= 24) gnb.classList.remove("is-hidden");
+        else if (y > lastScrollY + 6 && y > 80) gnb.classList.add("is-hidden");
+        else if (y < lastScrollY - 6) gnb.classList.remove("is-hidden");
+        lastScrollY = y;
+
+        const mid = y + window.innerHeight * 0.4;
         for (let i = slides.length - 1; i >= 0; i--) {
           if (mid >= slides[i].offsetTop) { if (i !== currentIndex) updateActiveUI(i); break; }
         }
       }, { passive: true });
 
+      window.addEventListener("mousemove", (e) => {
+        if (e.clientY <= 24) gnb.classList.remove("is-hidden");
+      }, { passive: true });
+
       if (window.location.hash === "#slide-location" && slides[1]) {
         updateActiveUI(1);
         window.scrollTo(0, slides[1].offsetTop);
+        gnb.classList.add("is-hidden");
+        lastScrollY = slides[1].offsetTop;
       } else {
         updateActiveUI(0);
       }
