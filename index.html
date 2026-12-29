@@ -83,6 +83,7 @@
       align-items: center;
       background: transparent;
       padding: 0;
+      flex-shrink: 0;
     }
     .gnb-brand img {
       height: 50px;
@@ -104,6 +105,7 @@
       position: relative;
       padding: 6px 0;
       opacity: 0.88;
+      white-space: nowrap;
       transition: opacity 0.2s ease;
     }
     .gnb-nav a:hover, .gnb-nav a.is-current { opacity: 1; }
@@ -513,14 +515,21 @@
 
     @media (max-width: 1024px) {
       .slide { padding: 96px 24px 56px; min-height: auto; }
-      .gnb { padding: 0 20px; }
-      .gnb-nav, .slide-dots, .hero-scroll-cue { display: none; }
+      .gnb { padding: 0 20px; gap: 12px; }
+      .gnb-brand img { height: 40px; }
+      .gnb-nav { gap: 14px; font-size: 13px; }
+      .slide-dots, .hero-scroll-cue { display: none; }
       .hero-left-d { width: 85vw; left: -60px; opacity: 0.7; }
       .hero-dnm-graph { width: 92vw; opacity: 0.7; right: -8%; bottom: 0; }
       .focus-grid, .system-grid, .contact-grid { grid-template-columns: 1fr; }
       .focus-intro { grid-column: span 1; padding: 32px 24px; min-height: auto; }
       .focus-card { min-height: auto; }
       .mexx-footer { margin: 40px -24px 0; padding: 32px 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .gnb-cta { display: none; }
+      .gnb-nav { gap: 10px; font-size: 12px; }
     }
   </style>
 </head>
@@ -532,9 +541,9 @@
     </a>
     <nav class="gnb-nav" aria-label="주요 메뉴">
       <a href="#slide-1" data-slide-target="0" class="is-current">브랜드</a>
-      <a href="#slide-2" data-slide-target="1">6대 커리큘럼</a>
-      <a href="#slide-3" data-slide-target="2">평가·학년별 로드맵</a>
-      <a href="#slide-4" data-slide-target="3">수강료·오시는 길</a>
+      <a href="curriculum.html">6대 커리큘럼</a>
+      <a href="roadmap.html">평가·학년별 로드맵</a>
+      <a href="#slide-location" data-slide-target="1">수강료·오시는 길</a>
     </nav>
     <a href="tel:062-447-0100" class="gnb-cta tabular">062-447-0100</a>
   </header>
@@ -543,14 +552,8 @@
     <button type="button" class="slide-dot-btn is-active" data-slide-target="0" aria-label="01 브랜드">
       <span class="slide-dot-label">01</span><span class="dot-mark"></span>
     </button>
-    <button type="button" class="slide-dot-btn" data-slide-target="1" aria-label="02 커리큘럼">
+    <button type="button" class="slide-dot-btn" data-slide-target="1" aria-label="02 수강료 및 위치">
       <span class="slide-dot-label">02</span><span class="dot-mark"></span>
-    </button>
-    <button type="button" class="slide-dot-btn" data-slide-target="2" aria-label="03 시스템">
-      <span class="slide-dot-label">03</span><span class="dot-mark"></span>
-    </button>
-    <button type="button" class="slide-dot-btn" data-slide-target="3" aria-label="04 수강료 및 위치">
-      <span class="slide-dot-label">04</span><span class="dot-mark"></span>
     </button>
   </nav>
 
@@ -649,122 +652,8 @@
     </button>
   </section>
 
-  <!-- SLIDE 2: THE CURRICULUM (Pure White 4-Col Hairline Grid) -->
-  <section class="slide slide-light" id="slide-2" data-theme="light">
-    <div class="slide-inner">
-      <div class="focus-grid">
-        <div class="focus-intro">
-          <div>
-            <h2 class="section-title-lg" translate="no">THE<br />CURRICULUM<span class="title-dot"></span></h2>
-            <p class="section-desc">초등 연산부터 중등 내신 클리닉, KTC 경시대회, 고등 수능관까지. D&amp;M의 6대 핵심 커리큘럼입니다.</p>
-          </div>
-          <a href="https://open.kakao.com/o/safMG1tf" target="_blank" rel="noopener noreferrer" class="pill-outline-btn">카카오톡 1:1 상담 &rsaquo;</a>
-        </div>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">01 · SMART LEARNING</span>
-            <h3>1:1 스마트러닝<br />맞춤학습</h3>
-          </div>
-          <p class="card-foot">개인별 진단 데이터와 문제은행 기반 취약 단원 정밀 보완</p>
-        </article>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">02 · TEXTBOOK</span>
-            <h3>100% 페이지매칭<br />교과서 클리닉</h3>
-          </div>
-          <p class="card-foot">학교별 교과서 진도와 일치하는 유사·변형 문제 집중 대비</p>
-        </article>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">03 · WORKBOOK</span>
-            <h3>2021년 개정판<br />시중교재 클리닉</h3>
-          </div>
-          <p class="card-foot">틀린 유형을 쌍둥이 문제로 반복 보완해 완벽히 체화</p>
-        </article>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">04 · CALCULATION</span>
-            <h3>수학학습지 그대로<br />연산학습 프로그램</h3>
-          </div>
-          <p class="card-foot">기초 연산 정확도와 속도를 다져 실수 감점 최소화</p>
-        </article>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">05 · OFFICIAL</span>
-            <h3>KTC 전국수학<br />경시대회 시행</h3>
-          </div>
-          <p class="card-foot">(주)화신교육 주최 · 매월 둘째 토요일 25문항 정밀 진단</p>
-        </article>
-
-        <article class="focus-card">
-          <div>
-            <span class="card-cat tabular">06 · CSAT PREP</span>
-            <h3>사설 모의고사<br />집대성 수능관</h3>
-          </div>
-          <p class="card-foot">최신 기출·사설 모의고사 데이터로 실전 감각 극대화</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: THE SYSTEM -->
-  <section class="slide slide-dark" id="slide-3" data-theme="dark">
-    <div class="slide-inner">
-      <div class="dark-head">
-        <div>
-          <h2 class="section-title-lg" translate="no">THE SYSTEM<span class="title-dot"></span></h2>
-          <p class="section-desc">월간 종합분석표와 매월 KTC 경시대회, 학년별 맞춤 로드맵으로 성장을 수치로 확인합니다.</p>
-        </div>
-        <div class="dark-tabs" role="tablist" aria-label="학년별 로드맵">
-          <button type="button" class="dark-tab is-active" role="tab" aria-selected="true" data-grade="elem">초등부</button>
-          <button type="button" class="dark-tab" role="tab" aria-selected="false" data-grade="mid">중등부</button>
-          <button type="button" class="dark-tab" role="tab" aria-selected="false" data-grade="high">고등부</button>
-        </div>
-      </div>
-
-      <div class="system-grid">
-        <div class="system-panel" id="gradePanel">
-          <div>
-            <span style="color: var(--lime); font-weight:700; font-size:14px;" id="gradeSub">초등 1학년 ~ 6학년 · 예비중1</span>
-            <h3 id="gradeTitle" style="margin-top:8px;">탄탄한 연산력과 수학적 사고력의 기초 완성</h3>
-          </div>
-          <ul class="system-list" id="gradeList">
-            <li>수학학습지 그대로 연산학습으로 정확도와 속도 강화</li>
-            <li>1:1 스마트러닝 문제은행으로 단원별 개념 공백 해소</li>
-            <li>매월 둘째 토요일 KTC 전국수학경시대회 (25문항) 객관적 점검</li>
-            <li>예비중1 방학 심화 특강 (주 5일 집중 수업) 운영</li>
-          </ul>
-        </div>
-        <div class="system-panel">
-          <div>
-            <span style="color: var(--ice); font-weight:700; font-size:14px;">DATA-DRIVEN REPORT</span>
-            <h3 style="margin-top:8px;">월간 종합분석표 &amp; KTC 리포트</h3>
-          </div>
-          <ul class="system-list">
-            <li>단원별 누적 성취도 레이더 차트 및 서술형 약점 분석</li>
-            <li>전국 평균 대비 개인 성취 수준 비교 후 가정 직접 발송</li>
-            <li>2027 겨울방학 휴강: 1.7(목) ~ 1.10(일) · 1.11(월) 정상 개강</li>
-            <li>인근 중·고교 지필평가 시간표 및 수학 시험범위 제공</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="school-strip">
-        <strong>밀착 관리 권역</strong>
-        <span>양산동 · 본촌동 · 용두동 · 연제동 · 건국동 · 신용동</span>
-        <span>본촌초 · 양산초 · 양지초 · 지산중 · 용두중 · 일곡중 · 숭일중 · 살레시오중</span>
-        <span>숭일고 · 살레시오고 · 금호고 · 고려고 · 국제고 · 전남대사대부고</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 4: TUITION & LOCATION + FOOTER -->
-  <section class="slide slide-light slide-contact" id="slide-4" data-theme="light">
+  <!-- SLIDE 2: TUITION & LOCATION + FOOTER -->
+  <section class="slide slide-light slide-contact" id="slide-location" data-theme="light">
     <div class="slide-inner">
       <h2 class="section-title-lg" translate="no">TUITION &amp;<br />LOCATION<span class="title-dot"></span></h2>
       <p class="section-desc">교육청 신고번호 제3339호 · 투명한 수강료와 간편한 상담 채널을 안내합니다.</p>
@@ -832,7 +721,10 @@
         gnb.classList.toggle("is-light", isLight);
         slideDots.classList.toggle("on-light", isLight);
         dotBtns.forEach((btn, i) => btn.classList.toggle("is-active", i === index));
-        navLinks.forEach((a, i) => a.classList.toggle("is-current", i === index));
+        navLinks.forEach((a) => {
+          const target = a.getAttribute("data-slide-target");
+          if (target !== null) a.classList.toggle("is-current", Number(target) === index);
+        });
       }
 
       function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
@@ -907,61 +799,12 @@
         }
       }, { passive: true });
 
-      const gradeData = {
-        elem: {
-          sub: "초등 1학년 ~ 6학년 · 예비중1",
-          title: "탄탄한 연산력과 수학적 사고력의 기초 완성",
-          items: [
-            "수학학습지 그대로 연산학습으로 정확도와 속도 강화",
-            "1:1 스마트러닝 문제은행으로 단원별 개념 공백 해소",
-            "매월 둘째 토요일 KTC 전국수학경시대회 (25문항) 객관적 점검",
-            "예비중1 방학 심화 특강 (주 5일 집중 수업) 운영",
-          ],
-        },
-        mid: {
-          sub: "중등 1학년 ~ 3학년",
-          title: "학교별 교과서·지필평가 밀착 내신 대비",
-          items: [
-            "100% 페이지매칭 교과서 클리닉으로 시험 출제 포인트 완성",
-            "2021년 개정판 시중교재 오답 클리닉 및 쌍둥이 문항 반복",
-            "지산중·용두중·일곡중·숭일중·살레시오중 시험범위 제공",
-            "겨울방학 추가수업: 1.11 ~ 2.26 (기존 주3회 + 추가 주2회)",
-          ],
-        },
-        high: {
-          sub: "고등 1학년 ~ 3학년",
-          title: "내신 심화부터 사설 모의고사 수능관까지 실전 대비",
-          items: [
-            "사설 모의고사 집대성 수능관 실전 기출 집중 풀이",
-            "1:1 스마트러닝 취약유형 클리닉으로 빠른 약점 보완",
-            "숭일고·살레시오고·금호고·고려고·국제고 시험일정 밀착 관리",
-            "겨울방학 추가수업: 1.4 ~ 2.28 (기존 주3회 + 추가 주2회)",
-          ],
-        },
-      };
-
-      const tabs = Array.from(document.querySelectorAll(".dark-tab"));
-      const gradeSub = document.getElementById("gradeSub");
-      const gradeTitle = document.getElementById("gradeTitle");
-      const gradeList = document.getElementById("gradeList");
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => {
-            const act = t === tab;
-            t.classList.toggle("is-active", act);
-            t.setAttribute("aria-selected", String(act));
-          });
-          const d = gradeData[tab.dataset.grade];
-          if (d) {
-            gradeSub.textContent = d.sub;
-            gradeTitle.textContent = d.title;
-            gradeList.innerHTML = d.items.map((txt) => `<li>${txt}</li>`).join("");
-          }
-        });
-      });
-
-      updateActiveUI(0);
+      if (window.location.hash === "#slide-location" && slides[1]) {
+        updateActiveUI(1);
+        window.scrollTo(0, slides[1].offsetTop);
+      } else {
+        updateActiveUI(0);
+      }
     })();
   </script>
 </body>
