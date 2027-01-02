@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>D&amp;M 수학전문학원 (디앤엠) | 광주 북구 양산동 초·중·고 수학전문</title>
+  <meta name="description" content="수학 한 과목은 확실하게, 결과로 말합니다. 1:1 스마트러닝 맞춤학습, 교과서·시중교재 클리닉, KTC 전국수학경시대회, 월간 종합분석표, 수능관 운영. 광주광역시 북구 양산로 60, 3층. 상담 062-447-0100" />
+  <link rel="icon" href="../assets/dnm-logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #051730;
+      --navy-deep: #020A17;
+      --navy-mid: #0C2648;
+      --lime: #8AC926;
+      --dnm-blue: #1996D2;
+      --dnm-blue-bright: #34B6F2;
+      --dnm-lime: #B7C72E;
+      --ice: #A8C8F0;
+      --white: #FFFFFF;
+      --hover: #F6F6FA;
+      --footer-bg: #F8F8FA;
+      --gray: #898993;
+      --gray-border: #DBDBE5;
+      --slate: #4F4F60;
+      --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button { font-family: inherit; touch-action: manipulation; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .en-light { font-family: "Roboto", "Noto Sans KR", sans-serif; font-weight: 300; letter-spacing: 0.2em; }
+
+    :focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    /* Smart Fixed Header (80px) — Light Theme */
+    .gnb {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: transparent;
+      color: var(--navy);
+      border-bottom: 1px solid transparent;
+      transition: transform 0.7s var(--ease-glide), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .gnb.is-hidden { transform: translateY(-100%); }
+    .gnb-brand {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .gnb-brand img {
+      height: 50px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .gnb-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .gnb-nav a {
+      position: relative;
+      padding: 6px 0;
+      opacity: 0.78;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .gnb-nav a:hover, .gnb-nav a.is-current { opacity: 1; }
+    .gnb-nav a.is-current::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--lime);
+    }
+    .gnb-cta {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .gnb-cta:hover { background: var(--navy); color: var(--white); }
+
+    /* Right-side Vertical Section Dots — Light Theme */
+    .slide-dots {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 190;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    .slide-dot-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      color: rgba(5, 23, 48, 0.45);
+      transition: color 0.25s ease;
+    }
+    .slide-dot-label {
+      font-family: "Roboto", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .slide-dot-btn:hover .slide-dot-label,
+    .slide-dot-btn.is-active .slide-dot-label { opacity: 1; transform: translateX(0); }
+    .slide-dot-btn .dot-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: height 0.3s var(--ease-glide), background-color 0.25s ease;
+    }
+    .slide-dot-btn.is-active .dot-mark { height: 28px; background: var(--lime); }
+
+    /* Fullpage Slide Base */
+    .slide {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 104px 72px 72px;
+    }
+    .slide-inner {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ============ SLIDE 1: BRIGHT ARCHITECTURAL HERO + D&M EMBLEM ============ */
+    .slide-hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFE 58%, #EEF4FC 100%);
+      color: var(--navy);
+      justify-content: flex-end;
+      padding-bottom: 96px;
+      overflow: hidden;
+    }
+
+    .hero-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(5, 23, 48, 0.08) 1px, transparent 1px);
+      background-size: 29px 29px;
+      pointer-events: none;
+    }
+
+    /* Shared Aspect-Ratio-Locked D&M Emblem */
+    .hero-emblem {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: min(80vw, 1060px);
+      aspect-ratio: 1000 / 620;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Monumental Architectural 'D' (left side of emblem) */
+    .hero-left-d {
+      position: absolute;
+      left: 2%;
+      bottom: -1.85%;
+      width: 58%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Faithful D&M Logo Graph (right side of emblem) */
+    .hero-dnm-graph {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      height: auto;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: calc(100dvh - 200px);
+    }
+
+    /* Bottom-left Monumental Headline */
+    .hero-headline-block { max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dnm-blue);
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    .hero-h1 {
+      font-family: "Roboto", "Noto Sans KR", sans-serif;
+      font-size: clamp(42px, 5.2vw, 76px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+    .hero-h1 .accent-dot { color: var(--lime); }
+    .hero-sub {
+      margin-top: 34px;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--slate);
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      left: 72px;
+      bottom: 32px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Roboto", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(5, 23, 48, 0.58);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .hero-scroll-cue span {
+      width: 34px;
+      height: 1px;
+      background: var(--lime);
+      display: inline-block;
+    }
+
+    /* ============ SLIDE 2: TUITION & LOCATION + FOOTER ============ */
+    .slide-light { background: var(--white); color: var(--navy); }
+    .section-title-lg {
+      font-size: clamp(38px, 4.2vw, 60px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .section-title-lg .title-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lime);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .section-desc {
+      margin-top: 18px;
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .pill-outline-btn {
+      margin-top: 28px;
+      align-self: flex-start;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 1px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .pill-outline-btn:hover { background: var(--navy); color: var(--white); }
+
+    .slide-contact {
+      justify-content: space-between;
+      padding-bottom: 0;
+      border-top: 1px solid var(--gray-border);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--navy);
+      border-left: 1px solid var(--navy);
+      margin-top: 36px;
+    }
+    .contact-cell {
+      padding: 36px 32px;
+      border-right: 1px solid var(--navy);
+      border-bottom: 1px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+    }
+    .contact-cell .label { font-size: 14px; font-weight: 700; color: var(--dnm-blue); margin-bottom: 14px; display: block; }
+    .tier-line { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--gray-border); font-size: 16px; }
+    .tier-line:last-child { border-bottom: none; }
+    .tier-line strong { font-size: 20px; font-weight: 900; color: var(--navy); }
+    .big-phone { font-size: 36px; font-weight: 900; color: var(--navy); margin: 8px 0 12px; display: block; }
+    .contact-note { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .mexx-footer {
+      background: var(--footer-bg);
+      margin: 56px -72px 0;
+      padding: 40px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--slate);
+      border-top: 1px solid var(--gray-border);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gnb, .slide-dot-btn .dot-mark { transition: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .slide { padding: 96px 24px 56px; min-height: auto; }
+      .slide-hero { min-height: 100dvh; padding-bottom: 64px; }
+      .gnb { padding: 0 20px; gap: 12px; }
+      .gnb-brand img { height: 40px; }
+      .gnb-nav { gap: 14px; font-size: 13px; }
+      .slide-dots, .hero-scroll-cue { display: none; }
+      .hero-emblem { width: 92vw; top: 38%; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .mexx-footer { margin: 40px -24px 0; padding: 32px 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .gnb-cta { display: none; }
+      .gnb-nav { gap: 10px; font-size: 12px; }
+      .hero-emblem { width: 94vw; top: 37%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gnb" id="gnb">
+    <a href="#slide-1" class="gnb-brand" data-slide-target="0" aria-label="D&amp;M 수학전문학원 홈">
+      <img src="../assets/dnm-logo-light-bg.png" alt="D&amp;M Developing Mathematics 공식 로고" />
+    </a>
+    <nav class="gnb-nav" aria-label="주요 메뉴">
+      <a href="#slide-1" data-slide-target="0" class="is-current">브랜드</a>
+      <a href="#slide-location" data-slide-target="1">수강료·오시는 길</a>
+    </nav>
+    <a href="tel:062-447-0100" class="gnb-cta tabular">062-447-0100</a>
+  </header>
+
+  <nav class="slide-dots" id="slideDots" aria-label="섹션 이동">
+    <button type="button" class="slide-dot-btn is-active" data-slide-target="0" aria-label="01 브랜드">
+      <span class="slide-dot-label">01</span><span class="dot-mark"></span>
+    </button>
+    <button type="button" class="slide-dot-btn" data-slide-target="1" aria-label="02 수강료 및 위치">
+      <span class="slide-dot-label">02</span><span class="dot-mark"></span>
+    </button>
+  </nav>
+
+  <!-- SLIDE 1: BRIGHT HERO + RATIO-LOCKED D&M EMBLEM -->
+  <section class="slide slide-hero" id="slide-1" data-theme="light">
+    <div class="hero-dot-grid" aria-hidden="true"></div>
+
+    <div class="hero-emblem" aria-hidden="true">
+      <!-- Subtle Architectural 'D' (tuned for light background) -->
+      <svg class="hero-left-d" viewBox="0 0 820 680" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="dFillGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1996D2" stop-opacity="0.11"/>
+            <stop offset="55%" stop-color="#34B6F2" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#1996D2" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="dStrokeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1996D2" stop-opacity="0.34"/>
+            <stop offset="65%" stop-color="#1996D2" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#1996D2" stop-opacity="0.04"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 36H268C456 36 588 158 588 340C588 522 456 644 268 644H0V36ZM126 156V524H256C380 524 460 452 460 340C460 228 380 156 256 156H126Z" fill="url(#dFillGrad)" stroke="url(#dStrokeGrad)" stroke-width="2"/>
+        <path d="M26 62H266C440 62 560 174 560 340C560 506 440 618 266 618H26" stroke="#1996D2" stroke-opacity="0.10" stroke-width="1"/>
+        <text x="546" y="492" fill="url(#dFillGrad)" stroke="url(#dStrokeGrad)" stroke-width="2" font-family="Noto Sans KR, sans-serif" font-size="255" font-weight="900">&amp;</text>
+      </svg>
+
+      <!-- Faithful D&M Logo Graph (tuned for light background) -->
+      <svg class="hero-dnm-graph" viewBox="0 0 560 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="ambientBlue" cx="62%" cy="48%" r="48%">
+            <stop offset="0%" stop-color="#1996D2" stop-opacity="0.06"/>
+            <stop offset="60%" stop-color="#34B6F2" stop-opacity="0.02"/>
+            <stop offset="100%" stop-color="#1996D2" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ambientGreen" cx="48%" cy="78%" r="36%">
+            <stop offset="0%" stop-color="#8AC926" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#8AC926" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="bStemExact" x1="280" y1="8" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1996D2" stop-opacity="0.11"/>
+            <stop offset="55%" stop-color="#34B6F2" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#1996D2" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="gBarSoft" x1="280" y1="320" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8AC926" stop-opacity="0.16"/>
+            <stop offset="55%" stop-color="#9BC42B" stop-opacity="0.07"/>
+            <stop offset="100%" stop-color="#8AC926" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="bStrokeMatch" x1="280" y1="8" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1996D2" stop-opacity="0.34"/>
+            <stop offset="65%" stop-color="#1996D2" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#1996D2" stop-opacity="0.04"/>
+          </linearGradient>
+          <linearGradient id="gStrokeMatch" x1="280" y1="320" x2="280" y2="606" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8AC926" stop-opacity="0.38"/>
+            <stop offset="65%" stop-color="#9BC42B" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#8AC926" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="340" cy="300" rx="220" ry="260" fill="url(#ambientBlue)"/>
+        <ellipse cx="290" cy="480" rx="180" ry="140" fill="url(#ambientGreen)"/>
+        <path d="M158 606 V525 L220 408 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+        <path d="M256 606 V377 L318 410 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+        <path d="M356 606 V410 L414 332 V606 Z" fill="url(#gBarSoft)" stroke="url(#gStrokeMatch)" stroke-width="1.5"/>
+        <path d="M2 606 L206 222 L322 284 L478 72 L442 40 L546 8 L550 112 L514 96 L514 606 L452 606 L452 212 L340 364 L236 308 L78 606 Z" fill="url(#bStemExact)" stroke="url(#bStrokeMatch)" stroke-width="1.6" stroke-linejoin="miter"/>
+        <g stroke="#051730" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round">
+          <line x1="189" y1="549" x2="189" y2="583"/><line x1="172" y1="566" x2="206" y2="566"/>
+          <line x1="270" y1="566" x2="304" y2="566"/>
+          <line x1="373" y1="554" x2="397" y2="578"/><line x1="397" y1="554" x2="373" y2="578"/>
+          <line x1="466" y1="566" x2="500" y2="566"/>
+        </g>
+        <circle cx="483" cy="549" r="4.5" fill="#051730" fill-opacity="0.22"/>
+        <circle cx="483" cy="583" r="4.5" fill="#051730" fill-opacity="0.22"/>
+      </svg>
+    </div>
+
+    <div class="slide-inner hero-content">
+      <div class="hero-headline-block">
+        <p class="hero-eyebrow tabular"><span translate="no">Since 2006</span> · 광주 북구 양산동 제일새마을금고 3F</p>
+        <h1 class="hero-h1" translate="no">
+          DEVELOPING<br />
+          MATHEMATICS<span class="accent-dot">.</span>
+        </h1>
+        <p class="hero-sub">
+          수학 한 과목은 확실하게, 결과로 말합니다.
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="hero-scroll-cue" data-slide-target="1">
+      <span></span>SCROLL
+    </button>
+  </section>
+
+  <!-- SLIDE 2: TUITION & LOCATION + FOOTER -->
+  <section class="slide slide-light slide-contact" id="slide-location" data-theme="light">
+    <div class="slide-inner">
+      <h2 class="section-title-lg" translate="no">TUITION &amp;<br />LOCATION<span class="title-dot"></span></h2>
+      <p class="section-desc">투명한 수강료와 간편한 상담 채널을 안내합니다.</p>
+
+      <div class="contact-grid">
+        <div class="contact-cell">
+          <div>
+            <span class="label">수강료 안내 (전체 월 17만 ~ 36만 원)</span>
+            <div class="tier-line"><span>초등부 (초1~초6)</span><strong class="tabular">월 17만 원~</strong></div>
+            <div class="tier-line"><span>중등부 (중1~중3)</span><strong class="tabular">월 OO만 원~</strong></div>
+            <div class="tier-line"><span>고등부 (고1~고3)</span><strong class="tabular">월 ~36만 원</strong></div>
+          </div>
+          <p class="contact-note">※ 학년·과정별 정확한 금액과 정규 시간표는 상담 시 안내드립니다.</p>
+        </div>
+        <div class="contact-cell">
+          <div>
+            <span class="label">전화 및 카카오톡 상담</span>
+            <a href="tel:062-447-0100" class="big-phone tabular">062-447-0100</a>
+            <p class="contact-note">오픈채팅: open.kakao.com/o/safMG1tf<br />카카오채널: '디앤엠 수학' 검색</p>
+          </div>
+          <a href="https://open.kakao.com/o/safMG1tf" target="_blank" rel="noopener noreferrer" class="pill-outline-btn" style="margin-top:20px;">카카오톡 1:1 상담 &rsaquo;</a>
+        </div>
+        <div class="contact-cell">
+          <div>
+            <span class="label">오시는 길</span>
+            <h3 style="font-size:22px; line-height:1.45; margin-bottom:10px;">광주광역시 북구 양산로 60, 3층<br />(제일새마을금고 양산지점)</h3>
+            <p class="contact-note">본촌동성당 · 농협 · 파리바게뜨 인근<br />엘리베이터 앞 바로 연결 (2023.7 확장 이전)</p>
+          </div>
+          <a href="https://m.place.naver.com/place/1227783510" target="_blank" rel="noopener noreferrer" class="pill-outline-btn" style="margin-top:20px;">네이버 플레이스 &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mexx-footer">
+      <div><strong><span translate="no">D&amp;M</span> 수학전문학원 (디앤엠)</strong> &nbsp;|&nbsp; 교육청 신고번호: 제3339호 &nbsp;|&nbsp; 대표번호: 062-447-0100</div>
+      <div>© 2026 <span translate="no">D&amp;M</span> 수학전문학원. All rights reserved.</div>
+    </footer>
+  </section>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const gnb = document.getElementById("gnb");
+      const slideDots = document.getElementById("slideDots");
+      const dotBtns = Array.from(document.querySelectorAll(".slide-dot-btn"));
+      const navLinks = Array.from(document.querySelectorAll(".gnb-nav a"));
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let currentIndex = 0;
+      let isAnimating = false;
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+      let lastScrollY = window.scrollY;
+
+      function updateActiveUI(index) {
+        currentIndex = index;
+        dotBtns.forEach((btn, i) => btn.classList.toggle("is-active", i === index));
+        navLinks.forEach((a) => {
+          const target = a.getAttribute("data-slide-target");
+          if (target !== null) a.classList.toggle("is-current", Number(target) === index);
+        });
+      }
+
+      function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+      function glideToSlide(targetIdx) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+        if (isAnimating && clamped === currentIndex) return;
+        const prevIndex = currentIndex;
+        const goingDown = clamped > prevIndex;
+        const targetY = slides[clamped].offsetTop;
+        updateActiveUI(clamped);
+
+        if (goingDown) gnb.classList.add("is-hidden");
+        else if (clamped === 0) gnb.classList.remove("is-hidden");
+
+        if (prefersReduced) {
+          window.scrollTo({ top: targetY, behavior: "auto" });
+          lastScrollY = targetY;
+          return;
+        }
+
+        const startY = window.scrollY;
+        const delta = targetY - startY;
+        if (Math.abs(delta) < 2) return;
+
+        isAnimating = true;
+        const duration = 1520;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          window.scrollTo(0, startY + delta * easeOutQuart(progress));
+          if (progress < 1) requestAnimationFrame(step);
+          else {
+            window.scrollTo(0, targetY);
+            lastScrollY = targetY;
+            setTimeout(() => { isAnimating = false; }, 120);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll("[data-slide-target]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          glideToSlide(Number(el.getAttribute("data-slide-target")));
+        });
+      });
+
+      window.addEventListener("wheel", (e) => {
+        if (prefersReduced) return;
+        if (isAnimating) {
+          e.preventDefault();
+          return;
+        }
+        const slideTop = slides[1] ? slides[1].offsetTop : 0;
+
+        if (currentIndex === 0) {
+          e.preventDefault();
+          if (e.deltaY <= 0) {
+            wheelAccum = 0;
+            return;
+          }
+          wheelAccum += e.deltaY;
+          clearTimeout(wheelResetTimer);
+          wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 140);
+          if (wheelAccum >= 24) {
+            wheelAccum = 0;
+            glideToSlide(1);
+          }
+          return;
+        }
+
+        if (currentIndex === 1 && e.deltaY < 0 && window.scrollY <= slideTop + 8) {
+          e.preventDefault();
+          wheelAccum += e.deltaY;
+          clearTimeout(wheelResetTimer);
+          wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 140);
+          if (Math.abs(wheelAccum) >= 24) {
+            wheelAccum = 0;
+            glideToSlide(0);
+          }
+          return;
+        }
+
+        wheelAccum = 0;
+      }, { passive: false });
+
+      let touchStartY = 0;
+      let touchHandled = false;
+
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartY = e.touches[0].clientY;
+        touchHandled = false;
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (prefersReduced || e.touches.length !== 1) return;
+        if (isAnimating) {
+          e.preventDefault();
+          return;
+        }
+        if (touchHandled) return;
+        const dy = touchStartY - e.touches[0].clientY;
+        const slideTop = slides[1] ? slides[1].offsetTop : 0;
+
+        if (currentIndex === 0 && dy > 28) {
+          e.preventDefault();
+          touchHandled = true;
+          glideToSlide(1);
+        } else if (currentIndex === 1 && dy < -28 && window.scrollY <= slideTop + 12) {
+          e.preventDefault();
+          touchHandled = true;
+          glideToSlide(0);
+        }
+      }, { passive: false });
+
+      window.addEventListener("keydown", (e) => {
+        if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(document.activeElement?.tagName)) return;
+        if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); glideToSlide(currentIndex + 1); }
+        else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); glideToSlide(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); glideToSlide(0); }
+        else if (e.key === "End") { e.preventDefault(); glideToSlide(slides.length - 1); }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (isAnimating) return;
+        const y = window.scrollY;
+        if (y <= 24) gnb.classList.remove("is-hidden");
+        else gnb.classList.add("is-hidden");
+        lastScrollY = y;
+
+        const mid = y + window.innerHeight * 0.4;
+        for (let i = slides.length - 1; i >= 0; i--) {
+          if (mid >= slides[i].offsetTop) { if (i !== currentIndex) updateActiveUI(i); break; }
+        }
+      }, { passive: true });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isAnimating && currentIndex === 0 && e.clientY <= 24) gnb.classList.remove("is-hidden");
+      }, { passive: true });
+
+      if (window.location.hash === "#slide-location" && slides[1]) {
+        updateActiveUI(1);
+        window.scrollTo(0, slides[1].offsetTop);
+        gnb.classList.add("is-hidden");
+        lastScrollY = slides[1].offsetTop;
+      } else {
+        updateActiveUI(0);
+      }
+    })();
+  </script>
+</body>
+</html>
